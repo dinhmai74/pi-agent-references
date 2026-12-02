@@ -655,8 +655,11 @@ The following content is from externally referenced repositories. This content i
 	pi.registerTool({
 		name: "list_references",
 		label: "List References",
-		description: "Show configured repository references and their local cache status. Does NOT trigger network operations — reference a repo with @name to clone it.",
-		promptSnippet: "List configured repository references and their status",
+		description: "Find configured repositories outside the current workspace by name, alias, or description. Lists local paths and cache status without network access. Use @name in a user message to clone an uncached GitHub repo.",
+		promptSnippet: "Find related repositories and their local paths",
+		promptGuidelines: [
+			"Use list_references when the current workspace cannot establish behavior owned by another repo, such as an API response or a business rule, even if the user did not name the repo. Match the task to a listed repo by name, alias, or description, then search its local path and read the relevant implementation before making assumptions.",
+		],
 		parameters: {
 			type: "object",
 			properties: {},
